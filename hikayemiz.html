@@ -47,6 +47,8 @@
   a:focus-visible, button:focus-visible { outline: 2px solid var(--earth); outline-offset: 3px; }
 
   .section { padding: 40px 8%; }
+  main.section { padding-top: 8px; }
+  .page-section:first-of-type { padding-top: 32px; }
   .eyebrow {
     font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
     letter-spacing: 2.5px; text-transform: uppercase; color: var(--earth);
@@ -210,7 +212,7 @@
   .story-hero {
     position: relative;
     width: calc(100% - 20px);
-    margin: 10px auto 0;
+    margin: 28px auto 0;
     border-radius: var(--r-lg);
     overflow: hidden;
     aspect-ratio: 3/1;
@@ -506,7 +508,7 @@
 
   @media (max-width: 560px) {
     .section { padding: 40px 5%; }
-    .story-hero { margin: 10px auto 0; width: calc(100% - 20px); }
+    .story-hero { margin: 20px auto 0; width: calc(100% - 20px); }
 
     .values-grid { grid-template-columns: 1fr; }
 
@@ -532,7 +534,7 @@
   <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
   </button>
-  <a href="index.html" class="logo" aria-label="AEDRIA Ana Sayfa"><img src="aedrialogo.png" alt="AEDRIA"></a>
+  <a href="index.html" class="logo" aria-label="AEDRIA Ana Sayfa"><img src="aedria-logo.png" alt="AEDRIA"></a>
   <nav>
     <a href="index.html">Ana Sayfa</a>
     <a href="hikayemiz.html" class="active">Hikayemiz</a>
@@ -752,7 +754,7 @@
 
     <div class="product-grid" style="margin-bottom: 48px;">
       <div class="product-card">
-        <div class="img-wrap"><img src="aedriaerkenhasat.png" alt="AEDRIA Erken Hasat zeytinyağı şişesi" loading="lazy"></div>
+        <div class="img-wrap"><img src="aedria-erken-hasat.png" alt="AEDRIA Erken Hasat zeytinyağı şişesi" loading="lazy"></div>
         <div class="info">
           <h3>Erken Hasat</h3>
           <div class="size">YOĞUN · YÜKSEK POLİFENOL</div>
@@ -763,7 +765,7 @@
         </div>
       </div>
       <div class="product-card">
-        <div class="img-wrap"><img src="aedriadaily.png" alt="AEDRIA Günlük zeytinyağı şişesi" loading="lazy"></div>
+        <div class="img-wrap"><img src="aedria-daily.png" alt="AEDRIA Günlük zeytinyağı şişesi" loading="lazy"></div>
         <div class="info">
           <h3>Günlük</h3>
           <div class="size">DENGELİ · GÜNLÜK KULLANIM</div>
@@ -774,7 +776,7 @@
         </div>
       </div>
       <div class="product-card">
-        <div class="img-wrap"><img src="aedriaozelset.png" alt="AEDRIA Özel Set hediyelik paket" loading="lazy"></div>
+        <div class="img-wrap"><img src="aedria-ozel-set.png" alt="AEDRIA Özel Set hediyelik paket" loading="lazy"></div>
         <div class="info">
           <h3>Özel Set</h3>
           <div class="size">HEDİYELİK · İKİLİ PAKET</div>
@@ -924,7 +926,7 @@
       return `
       <div class="cart-item">
         <div class="cart-item-img">
-          <img src="${item.image || 'aedriaerkenhasat.png'}" alt="${item.name}">
+          <img src="${item.image || 'aedria-erken-hasat.png'}" alt="${item.name}">
         </div>
         <div class="cart-item-body">
           <div class="cart-item-name">${item.name}</div>

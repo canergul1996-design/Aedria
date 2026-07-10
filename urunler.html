@@ -31,6 +31,8 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html { overflow-x: hidden; }
+
   body {
     font-family: 'Inter', sans-serif;
     background: var(--bg);
@@ -38,6 +40,7 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    max-width: 100vw;
   }
 
   h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.5px; }
@@ -128,10 +131,9 @@
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     padding-right: 24px; /* çöp ikonu için yer */
   }
-  .cart-item-size { font-size: 12px; color: rgba(53,61,31,0.5); }
   /* Alt satır: toplam fiyat sol, stepper sağ */
   .cart-item-price-row {
-    display: flex; align-items: center; justify-content: space-between; margin-top: 8px;
+    display: flex; align-items: center; justify-content: space-between; margin-top: 6px;
   }
   .cart-item-total {
     font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500;
@@ -440,8 +442,18 @@
   /* Kart bilgi alanı */
   .card-info { padding: 16px; display: flex; flex-direction: column; flex: 1; }
   .card-type { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--earth); margin-bottom: 4px; }
-  .card-name { font-size: 15px; margin-bottom: 2px; line-height: 1.35; }
-  .card-size { font-size: 13px; color: rgba(53,61,31,0.55); margin-bottom: 12px; }
+  .card-name { font-size: 14px; margin-bottom: 14px; line-height: 1.35; }
+  .card-name-text { transition: color .2s; }
+  .card-name-arrow {
+    width: 13px; height: 13px; margin-left: 5px;
+    color: var(--earth); vertical-align: -1px;
+    display: inline-block;
+    transition: transform .2s;
+  }
+  @media (hover: hover) {
+    .product-card:hover .card-name-text { color: var(--earth); }
+    .product-card:hover .card-name-arrow { transform: translateX(3px); }
+  }
 
   /* Masaüstü: fiyat ve buton yan yana */
   .card-footer {
@@ -574,22 +586,24 @@
     .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .card-info { padding: 12px; }
     .card-type { font-size: 10px; margin-bottom: 3px; }
-    .card-name { font-size: 13px; margin-bottom: 2px; }
-    .card-size { font-size: 11px; margin-bottom: 10px; }
+    .card-name { font-size: 14px; margin-bottom: 12px; }
+    .card-name-arrow { width: 11px; height: 11px; margin-left: 4px; }
     /* Mobilde: fiyat üstte, buton tam genişlik altta */
     .card-footer { flex-direction: column; align-items: stretch; gap: 8px; }
-    .card-price { font-size: 16px; }
-    .card-price .try-icon { font-size: 12px; }
+    .card-price { font-size: 20px; }
+    .card-price .try-icon { font-size: 15px; }
     .card-add-btn { width: 100%; padding: 11px 12px; font-size: 13px; justify-content: center; }
-    /* Stepper varken: fiyatla aynı satır, yatay düzen */
-    .card-footer:has(.card-cart-controls.visible),
-    .card-footer.has-controls {
-      flex-direction: row; align-items: center; justify-content: space-between; gap: 6px;
+    /* Stepper da Sepete Ekle butonuyla aynı yerde kalır: fiyatın altında, tam genişlik.
+       urun.html'deki qty-selector tasarımıyla uyumlu. */
+    .card-cart-controls.visible {
+      width: 100%; justify-content: space-between; gap: 6px;
+      height: 40px; padding: 0 5px;
+      border: 1px solid var(--line); border-radius: var(--r-pill);
+      background: var(--cream);
     }
-    .card-cart-controls { width: auto; justify-content: flex-end; flex-shrink: 0; gap: 4px; }
-    .card-qty-btn { width: 26px; height: 26px; }
-    .card-qty-btn svg { width: 11px; height: 11px; }
-    .card-qty-display { font-size: 13px; min-width: 14px; flex: unset; }
+    .card-qty-btn { width: 30px; height: 30px; border: 1px solid transparent; background: var(--white); border-radius: 50%; }
+    .card-qty-btn svg { width: 12px; height: 12px; }
+    .card-qty-display { font-size: 14px; font-weight: 700; min-width: 20px; flex: unset; }
     .footer-grid { grid-template-columns: 1fr; gap: 28px; }
     .footer-bottom { flex-direction: column; }
     .newsletter-form { flex-direction: column; width: 100%; }
@@ -610,7 +624,7 @@
   <a href="index.html" class="logo" aria-label="AEDRIA Ana Sayfa"><img src="aedria-logo.png" alt="AEDRIA"></a>
   <nav>
     <a href="index.html">Ana Sayfa</a>
-    <a href="hikayemiz.html">Hikayemiz</a>
+    <a href="index.html#hikayemiz">Hikayemiz</a>
     <a href="urunler.html" class="active">Ürünlerimiz</a>
     <a href="index.html#iletisim">İletişim</a>
   </nav>
@@ -646,7 +660,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
   </button>
   <a href="index.html">Ana Sayfa</a>
-  <a href="hikayemiz.html">Hikayemiz</a>
+  <a href="index.html#hikayemiz">Hikayemiz</a>
   <a href="urunler.html" class="active">Ürünlerimiz</a>
   <a href="index.html#iletisim">İletişim</a>
 </nav>
@@ -706,14 +720,9 @@
           <span class="filter-label">500 ml</span>
         </label>
         <label class="filter-item">
-          <input type="checkbox" value="750 ml" name="boyut">
+          <input type="checkbox" value="1000 ml" name="boyut">
           <span class="filter-check"></span>
-          <span class="filter-label">750 ml</span>
-        </label>
-        <label class="filter-item">
-          <input type="checkbox" value="2000 ml" name="boyut">
-          <span class="filter-check"></span>
-          <span class="filter-label">2000 ml</span>
+          <span class="filter-label">1000 ml</span>
         </label>
         <label class="filter-item">
           <input type="checkbox" value="5000 ml" name="boyut">
@@ -800,7 +809,7 @@
     <div class="footer-col">
       <h4>Menü</h4>
       <a href="index.html">Ana Sayfa</a>
-      <a href="hikayemiz.html">Hikayemiz</a>
+      <a href="index.html#hikayemiz">Hikayemiz</a>
       <a href="urunler.html">Ürünlerimiz</a>
       <a href="index.html#iletisim">İletişim</a>
     </div>
@@ -854,32 +863,17 @@ const PRODUCTS = [
     desc: 'Yoğun · Yüksek Polifenol'
   },
   {
-    id: 'erken-hasat-750',
+    id: 'erken-hasat-1000',
     name: 'Erken Hasat Natürel Sızma Zeytinyağı',
     type: 'erken-hasat',
     typeLabel: 'Erken Hasat',
-    size: '750 ml',
-    price: 1170,
-    discountPrice: null,
-    badges: [],
-    inStock: true,
-    featured: false,
-    sortOrder: 2,
-    image: 'aedria-erken-hasat.png',
-    desc: 'Yoğun · Yüksek Polifenol'
-  },
-  {
-    id: 'erken-hasat-2000',
-    name: 'Erken Hasat Natürel Sızma Zeytinyağı',
-    type: 'erken-hasat',
-    typeLabel: 'Erken Hasat',
-    size: '2000 ml',
-    price: 2685,
+    size: '1000 ml',
+    price: 1490,
     discountPrice: null,
     badges: ['hot'],
     inStock: true,
     featured: true,
-    sortOrder: 3,
+    sortOrder: 2,
     image: 'aedria-erken-hasat.png',
     desc: 'Yoğun · Yüksek Polifenol'
   },
@@ -894,7 +888,7 @@ const PRODUCTS = [
     badges: [],
     inStock: true,
     featured: false,
-    sortOrder: 4,
+    sortOrder: 3,
     image: 'aedria-erken-hasat.png',
     desc: 'Yoğun · Yüksek Polifenol'
   },
@@ -909,37 +903,22 @@ const PRODUCTS = [
     badges: ['hot'],
     inStock: true,
     featured: true,
+    sortOrder: 4,
+    image: 'aedria-daily.png',
+    desc: 'Dengeli · Günlük Kullanım'
+  },
+  {
+    id: 'daily-1000',
+    name: 'Günlük Natürel Sızma Zeytinyağı',
+    type: 'daily',
+    typeLabel: 'Günlük',
+    size: '1000 ml',
+    price: 1390,
+    discountPrice: null,
+    badges: [],
+    inStock: true,
+    featured: false,
     sortOrder: 5,
-    image: 'aedria-daily.png',
-    desc: 'Dengeli · Günlük Kullanım'
-  },
-  {
-    id: 'daily-750',
-    name: 'Günlük Natürel Sızma Zeytinyağı',
-    type: 'daily',
-    typeLabel: 'Günlük',
-    size: '750 ml',
-    price: 1080,
-    discountPrice: null,
-    badges: [],
-    inStock: true,
-    featured: false,
-    sortOrder: 6,
-    image: 'aedria-daily.png',
-    desc: 'Dengeli · Günlük Kullanım'
-  },
-  {
-    id: 'daily-2000',
-    name: 'Günlük Natürel Sızma Zeytinyağı',
-    type: 'daily',
-    typeLabel: 'Günlük',
-    size: '2000 ml',
-    price: 2590,
-    discountPrice: null,
-    badges: [],
-    inStock: true,
-    featured: false,
-    sortOrder: 7,
     image: 'aedria-daily.png',
     desc: 'Dengeli · Günlük Kullanım'
   },
@@ -954,7 +933,7 @@ const PRODUCTS = [
     badges: [],
     inStock: true,
     featured: false,
-    sortOrder: 8,
+    sortOrder: 6,
     image: 'aedria-daily.png',
     desc: 'Dengeli · Günlük Kullanım'
   },
@@ -969,7 +948,7 @@ const PRODUCTS = [
     badges: ['new'],
     inStock: true,
     featured: true,
-    sortOrder: 9,
+    sortOrder: 7,
     image: 'aedria-ozel-set.png',
     desc: 'Hediyelik · İkili Paket'
   },
@@ -984,7 +963,7 @@ const PRODUCTS = [
     badges: [],
     inStock: false,
     featured: false,
-    sortOrder: 10,
+    sortOrder: 8,
     image: 'aedria-ozel-set.png',
     desc: 'Hediyelik · Özel Kutulu'
   }
@@ -1112,8 +1091,7 @@ function renderDrawer() {
         <img src="${item.image || 'aedria-erken-hasat.png'}" alt="${item.name}">
       </div>
       <div class="cart-item-body">
-        <div class="cart-item-name">${item.name}</div>
-        ${item.size ? `<div class="cart-item-size">${item.size}</div>` : ''}
+        <div class="cart-item-name">${item.name}${item.size && !item.name.includes(item.size) ? ' - ' + item.size : ''}</div>
         <div class="cart-item-price-row">
           <div class="cart-item-controls">
             <button class="d-qty-btn" data-idx="${idx}" data-action="dec">${decIcon}</button>
@@ -1351,6 +1329,12 @@ function cardHTML(p) {
 
   const canBuy = p.inStock && p.price !== null;
 
+  /* Kart adı: tür bilgisi card-type'ta zaten var; ml ürünlerde ad başına boyut gelir */
+  const displayName = /ml$/i.test(p.size)
+    ? `${p.size} ${p.name.replace(p.typeLabel, '').trim()}`
+    : p.name;
+  const arrowIcon = `<svg class="card-name-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+
   return `
   <div class="product-card${p.inStock ? '' : ' out-of-stock'}" data-id="${p.id}">
     <a href="urun.html?id=${p.id}" class="card-link" style="display:block;text-decoration:none;color:inherit;">
@@ -1361,8 +1345,7 @@ function cardHTML(p) {
       </div>
       <div class="card-info">
         <div class="card-type">${p.typeLabel}</div>
-        <div class="card-name">${p.name}</div>
-        <div class="card-size">${p.size}</div>
+        <div class="card-name"><span class="card-name-text">${displayName}</span>${arrowIcon}</div>
         <div class="card-footer${qty > 0 ? ' has-controls' : ''}">
           <div class="card-price-wrap">${priceHTML}</div>
           ${canBuy ? `

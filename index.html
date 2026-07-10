@@ -129,9 +129,8 @@
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     padding-right: 24px;
   }
-  .cart-item-size { font-size: 12px; color: rgba(53,61,31,0.5); }
   .cart-item-price-row {
-    display: flex; align-items: center; margin-top: 8px;
+    display: flex; align-items: center; margin-top: 6px;
   }
   .cart-item-price {
     font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500;
@@ -341,8 +340,13 @@
   .product-card .info { padding: 24px; }
   .product-card h3 { font-size: 20px; margin-bottom: 4px; }
   .product-card .size { font-size: 13px; color: var(--earth); letter-spacing: 1px; margin-bottom: 20px; }
-  .product-card .row { display: flex; justify-content: space-between; align-items: center; }
-  .product-card .price { font-size: 20px; font-weight: 500; font-family: 'Fraunces', serif; }
+  .product-card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .product-card .price { font-size: 20px; font-weight: 500; font-family: 'Fraunces', serif; line-height: 1.25; }
+  .product-card .price-sub {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 400;
+    color: rgba(53,61,31,0.6); margin-left: 1px;
+  }
+  .product-card[data-href] { cursor: pointer; }
   .product-card .btn { padding: 10px 22px; font-size: 13px; }
 
   /* ---- Neden AEDRIA ---- */
@@ -481,7 +485,7 @@
   <a href="#ana-sayfa" class="logo" aria-label="AEDRIA Ana Sayfa"><img src="aedria-logo.png" alt="AEDRIA"></a>
   <nav>
     <a href="#ana-sayfa">Ana Sayfa</a>
-    <a href="hikayemiz.html">Hikayemiz</a>
+    <a href="#hikayemiz">Hikayemiz</a>
     <a href="urunler.html">Ürünlerimiz</a>
     <a href="#iletisim">İletişim</a>
   </nav>
@@ -516,7 +520,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
   </button>
   <a href="#ana-sayfa">Ana Sayfa</a>
-  <a href="hikayemiz.html">Hikayemiz</a>
+  <a href="#hikayemiz">Hikayemiz</a>
   <a href="urunler.html">Ürünlerimiz</a>
   <a href="#iletisim">İletişim</a>
 </nav>
@@ -595,31 +599,31 @@
   <p class="subtitle">Soğuk sıkım, filtresiz, %100 doğal.</p>
   <div class="product-grid">
 
-    <div class="product-card" data-name="Erken Hasat">
+    <div class="product-card" data-name="Erken Hasat" data-href="urunler.html?tur=erken-hasat">
       <div class="img-wrap"><img src="aedria-erken-hasat.png" alt="AEDRIA Erken Hasat zeytinyağı şişesi" loading="lazy"></div>
       <div class="info">
         <h3>Erken Hasat</h3>
         <div class="size">YOĞUN · YÜKSEK POLİFENOL</div>
         <div class="row">
-          <span class="price">890 TL'den</span>
+          <span class="price">890 TL<span class="price-sub">'den başlayan fiyatlarla</span></span>
           <a href="urunler.html?tur=erken-hasat" class="btn">Keşfet</a>
         </div>
       </div>
     </div>
 
-    <div class="product-card" data-name="Günlük">
+    <div class="product-card" data-name="Günlük" data-href="urunler.html?tur=daily">
       <div class="img-wrap"><img src="aedria-daily.png" alt="AEDRIA Günlük zeytinyağı şişesi" loading="lazy"></div>
       <div class="info">
         <h3>Günlük</h3>
         <div class="size">DENGELİ · GÜNLÜK KULLANIM</div>
         <div class="row">
-          <span class="price">830 TL'den</span>
+          <span class="price">830 TL<span class="price-sub">'den başlayan fiyatlarla</span></span>
           <a href="urunler.html?tur=daily" class="btn">Keşfet</a>
         </div>
       </div>
     </div>
 
-    <div class="product-card" data-name="Özel Set">
+    <div class="product-card" data-name="Özel Set" data-href="urunler.html?tur=ozel-set">
       <div class="img-wrap"><img src="aedria-ozel-set.png" alt="AEDRIA Özel Set hediyelik paket" loading="lazy"></div>
       <div class="info">
         <h3>Özel Set</h3>
@@ -683,7 +687,7 @@
     <div class="footer-col">
       <h4>Menü</h4>
       <a href="#ana-sayfa">Ana Sayfa</a>
-      <a href="hikayemiz.html">Hikayemiz</a>
+      <a href="#hikayemiz">Hikayemiz</a>
       <a href="urunler.html">Ürünlerimiz</a>
       <a href="#iletisim">İletişim</a>
     </div>
@@ -853,8 +857,7 @@
           <img src="${item.image || 'aedria-erken-hasat.png'}" alt="${displayName}">
         </div>
         <div class="cart-item-body">
-          <div class="cart-item-name">${displayName}</div>
-          ${displaySize ? `<div class="cart-item-size">${displaySize}</div>` : ''}
+          <div class="cart-item-name">${displayName}${displaySize && !displayName.includes(displaySize) ? ' - ' + displaySize : ''}</div>
           <div class="cart-item-price-row">
             <div class="cart-item-controls">
               <button class="qty-btn" data-idx="${idx}" data-action="dec">${decIcon}</button>
@@ -895,7 +898,15 @@
     newsletterSuccess.classList.add('show');
     newsletterForm.reset();
   });
+
+  /* ---- Ürün kartı: kartın herhangi bir yerine tıklayınca listeleme sayfasına git ---- */
+  document.querySelectorAll('.product-card[data-href]').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return; /* Keşfet linki zaten kendi yönlendirmesini yapar */
+      window.location.href = card.dataset.href;
+    });
+  });
 </script>
 
 </body>
-</html> 
+</html>

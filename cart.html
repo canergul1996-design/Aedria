@@ -94,7 +94,6 @@
   .cart-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .cart-item-info { flex: 1; min-width: 0; }
   .cart-item-info h3 { font-size: 16px; margin-bottom: 3px; line-height: 1.35; }
-  .cart-item-size-label { font-size: 13px; color: rgba(53,61,31,0.5); margin-bottom: 4px; display: block; }
   .cart-item-info .unit-price { font-size: 13px; color: rgba(53,61,31,0.6); }
   .cart-item-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
   .qty-btn {
@@ -155,7 +154,7 @@
   </button>
   <a href="index.html" class="logo">AEDRIA</a>
   <nav>
-    <a href="hikayemiz.html">Hikayemiz</a>
+    <a href="index.html#hikayemiz">Hikayemiz</a>
     <a href="urunler.html">Ürünlerimiz</a>
     <a href="index.html#iletisim">İletişim</a>
   </nav>
@@ -171,7 +170,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
   </button>
   <a href="index.html#ana-sayfa">Ana Sayfa</a>
-  <a href="hikayemiz.html">Hikayemiz</a>
+  <a href="index.html#hikayemiz">Hikayemiz</a>
   <a href="urunler.html">Ürünlerimiz</a>
   <a href="index.html#iletisim">İletişim</a>
 </nav>
@@ -224,7 +223,6 @@
 
     const itemsHtml = cart.map((item, idx) => {
       const decIcon = item.qty === 1 ? trashIcon : minusIcon;
-      const sizeLabel = item.size ? `<span class="cart-item-size-label">${item.size}</span>` : '';
       const unitPrice = item.price ? `<span class="unit-price">₺${item.price.toLocaleString('tr-TR')} / adet</span>` : `<span class="unit-price">Fiyat yakında</span>`;
       const rowTotal = item.price ? '₺' + (item.price * item.qty).toLocaleString('tr-TR') : '—';
       return `
@@ -233,8 +231,7 @@
           <img src="${item.image || 'aedria-erken-hasat.png'}" alt="${item.name}">
         </div>
         <div class="cart-item-info">
-          <h3>${item.name}</h3>
-          ${sizeLabel}
+          <h3>${item.name}${item.size && !item.name.includes(item.size) ? ' - ' + item.size : ''}</h3>
           ${unitPrice}
           <div class="cart-item-controls">
             <button class="qty-btn" data-idx="${idx}" data-action="dec">${decIcon}</button>

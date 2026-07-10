@@ -32,12 +32,14 @@
 
   /* ---- Navbar (index.html ile birebir aynı) ---- */
   .navbar {
-    position: sticky; top: 0; z-index: 20; height: 76px;
+    position: sticky; top: 0; z-index: 20; height: 96px;
     display: flex; align-items: center; gap: 32px; padding: 0 8%;
     background: rgba(255,255,255,0.88); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
+    overflow: visible;
   }
-  .navbar .logo { margin-right: auto; font-family: 'Fraunces', serif; font-size: 26px; font-weight: 500; letter-spacing: 0.5px; }
+  .navbar .logo { margin-right: auto; line-height: 0; }
+  .navbar .logo img { height: 140px; width: auto; display: block; }
   .navbar nav { display: flex; gap: 32px; }
   .navbar nav a { font-size: 14px; letter-spacing: 0.3px; transition: color .2s; }
   .navbar nav a:hover { color: var(--earth); }
@@ -82,7 +84,7 @@
   /* Dolu sepet */
   .cart-items { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
   .cart-item {
-    display: flex; align-items: flex-start; gap: 16px;
+    display: flex; align-items: stretch; gap: 16px;
     padding: 18px 20px; background: var(--cream); border-radius: var(--r-md);
     border: 1px solid var(--line);
   }
@@ -135,6 +137,7 @@
     .navbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; padding: 0 5%; }
     .menu-toggle { display: flex; align-items: center; order: 1; justify-self: start; }
     .navbar .logo { order: 2; margin-right: 0; text-align: center; }
+    .navbar .logo img { height: 100px; }
     .navbar nav { display: none; }
     .cart-btn { order: 3; justify-self: end; }
   }
@@ -152,9 +155,10 @@
   <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
   </button>
-  <a href="index.html" class="logo">AEDRIA</a>
+  <a href="index.html" class="logo" aria-label="AEDRIA Ana Sayfa"><img src="aedria-logo.png" alt="AEDRIA"></a>
   <nav>
-    <a href="index.html#hikayemiz">Hikayemiz</a>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="hikayemiz.html">Hikayemiz</a>
     <a href="urunler.html">Ürünlerimiz</a>
     <a href="index.html#iletisim">İletişim</a>
   </nav>
@@ -170,7 +174,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
   </button>
   <a href="index.html#ana-sayfa">Ana Sayfa</a>
-  <a href="index.html#hikayemiz">Hikayemiz</a>
+  <a href="hikayemiz.html">Hikayemiz</a>
   <a href="urunler.html">Ürünlerimiz</a>
   <a href="index.html#iletisim">İletişim</a>
 </nav>
@@ -240,8 +244,8 @@
           </div>
         </div>
         <div class="cart-item-right">
-          <div class="item-total">${rowTotal}</div>
           <button class="remove-btn" data-idx="${idx}" aria-label="${item.name} kaldır">${trashIcon}</button>
+          <div class="item-total">${rowTotal}</div>
         </div>
       </div>`;
     }).join('');

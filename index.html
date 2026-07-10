@@ -238,7 +238,7 @@
     margin: 16px; border-radius: var(--r-lg);
     overflow: hidden;
   }
-  .hero-slides { position: absolute; inset: 0; }
+  .hero-slides { position: absolute; inset: 0; cursor: pointer; }
   .hero-slide {
     position: absolute; inset: 0;
     opacity: 0; transition: opacity 1s ease;
@@ -485,7 +485,7 @@
   <a href="#ana-sayfa" class="logo" aria-label="AEDRIA Ana Sayfa"><img src="aedria-logo.png" alt="AEDRIA"></a>
   <nav>
     <a href="#ana-sayfa">Ana Sayfa</a>
-    <a href="#hikayemiz">Hikayemiz</a>
+    <a href="hikayemiz.html">Hikayemiz</a>
     <a href="urunler.html">Ürünlerimiz</a>
     <a href="#iletisim">İletişim</a>
   </nav>
@@ -520,7 +520,7 @@
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
   </button>
   <a href="#ana-sayfa">Ana Sayfa</a>
-  <a href="#hikayemiz">Hikayemiz</a>
+  <a href="hikayemiz.html">Hikayemiz</a>
   <a href="urunler.html">Ürünlerimiz</a>
   <a href="#iletisim">İletişim</a>
 </nav>
@@ -687,7 +687,7 @@
     <div class="footer-col">
       <h4>Menü</h4>
       <a href="#ana-sayfa">Ana Sayfa</a>
-      <a href="#hikayemiz">Hikayemiz</a>
+      <a href="hikayemiz.html">Hikayemiz</a>
       <a href="urunler.html">Ürünlerimiz</a>
       <a href="#iletisim">İletişim</a>
     </div>
@@ -742,18 +742,28 @@
   /* Swipe (dokunmatik ekran) */
   const heroEl = document.querySelector('.hero');
   let swipeStartX = 0;
+  let heroWasSwipe = false;
   heroEl.addEventListener('touchstart', e => {
     swipeStartX = e.changedTouches[0].clientX;
+    heroWasSwipe = false;
   }, { passive: true });
   heroEl.addEventListener('touchend', e => {
     const diff = swipeStartX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 48) {
+      heroWasSwipe = true;
       goToHero(diff > 0 ? currentHero + 1 : currentHero - 1);
       startHeroTimer();
     }
   }, { passive: true });
 
   startHeroTimer();
+
+  /* Hero slide'ın herhangi bir yerine tıklayınca Keşfet ile aynı işlevi görsün
+     (dot'lara veya Keşfet butonuna tıklamayı etkilemeden, swipe sonrası da tetiklenmesin) */
+  document.querySelector('.hero-slides').addEventListener('click', e => {
+    if (heroWasSwipe) { heroWasSwipe = false; return; }
+    window.location.href = 'urunler.html';
+  });
 
   /* ---- Reveal animasyonu ---- */
   const revealEls = document.querySelectorAll('.reveal');
